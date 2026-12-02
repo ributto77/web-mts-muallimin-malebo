@@ -18,8 +18,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between h-16 items-center">
         <div class="flex items-center space-x-3 cursor-pointer" onclick="tampilkanHalaman('publik')">
-          <div class="w-10 h-10 bg-amber-400 text-emerald-950 rounded-xl flex items-center justify-center font-extrabold text-xl shadow">
-            M
+          <!-- Wadah Logo Sekolah -->
+          <div id="wadah-logo-nav" class="w-11 h-11 bg-amber-400 text-emerald-950 rounded-xl flex items-center justify-center font-extrabold text-xl shadow overflow-hidden shrink-0">
+            <img id="img-logo-nav" src="" alt="Logo MTs Mu'allimin Malebo" class="w-full h-full object-contain bg-white p-0.5 hidden">
+            <span id="teks-logo-nav">M</span>
           </div>
           <div>
             <span class="font-bold text-lg block leading-tight" id="nav-nama">MTs Mu’allimin Malebo</span>
@@ -31,7 +33,7 @@
           <a href="#profil" onclick="tampilkanHalaman('publik')" class="hover:text-amber-300 transition">Profil & Visi Misi</a>
           <a href="#berita" onclick="tampilkanHalaman('publik')" class="hover:text-amber-300 transition">Berita</a>
           <a href="#guru" onclick="tampilkanHalaman('publik')" class="hover:text-amber-300 transition">Direktori Guru</a>
-          <a href="#ppdb" onclick="tampilkanHalaman('publik')" class="hover:text-amber-300 transition">Info PPDB</a>
+          <a href="#spmb" onclick="tampilkanHalaman('publik')" class="hover:text-amber-300 transition">Info SPMB</a>
           <button onclick="tampilkanHalaman('admin')" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-4 py-2 rounded-lg transition shadow">
             Panel Admin
           </button>
@@ -58,11 +60,11 @@
             Mencetak Generasi Qur'ani, Berakhlak Mulia & Berprestasi
           </h1>
           <p class="text-lg text-emerald-100 mb-8 leading-relaxed" id="hero-sambutan">
-            Memuat sambutan kepala madrasah...
+            Selamat datang di portal resmi MTs Mu’allimin Malebo, Kandangan, Temanggung.
           </p>
           <div class="flex flex-wrap gap-4">
-            <a href="#ppdb" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
-              Informasi PPDB
+            <a href="#spmb" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
+              Informasi SPMB
             </a>
             <a href="#profil" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-xl transition">
               Profil Madrasah
@@ -118,14 +120,14 @@
       </div>
     </section>
 
-    <!-- Info PPDB -->
-    <section id="ppdb" class="py-16 bg-emerald-900 text-white">
+    <!-- Info SPMB -->
+    <section id="spmb" class="py-16 bg-emerald-900 text-white">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="bg-amber-400 text-emerald-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase">Penerimaan Peserta Didik Baru</span>
+        <span class="bg-amber-400 text-emerald-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase">Sistem Penerimaan Murid Baru (SPMB)</span>
         <h2 class="text-3xl md:text-4xl font-bold mt-4 mb-4">Mari Bergabung Bersama Keluarga Besar MTs Mu’allimin Malebo</h2>
-        <p class="text-emerald-100 text-lg max-w-3xl mx-auto mb-8 whitespace-pre-line" id="teks-ppdb">Memuat informasi PPDB...</p>
+        <p class="text-emerald-100 text-lg max-w-3xl mx-auto mb-8 whitespace-pre-line" id="teks-spmb">Memuat informasi SPMB...</p>
         <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-6 inline-block text-left">
-          <p class="text-sm text-emerald-200">Kontak Sekretariat PPDB:</p>
+          <p class="text-sm text-emerald-200">Kontak Sekretariat SPMB:</p>
           <p class="text-xl font-bold text-amber-300 mt-1" id="kontak-telepon">0812-3456-7890</p>
           <p class="text-sm text-emerald-100 mt-1" id="kontak-alamat">Desa Malebo, Kec. Kandangan, Kab. Temanggung</p>
         </div>
@@ -148,7 +150,7 @@
       <form onsubmit="prosesLogin(event)" class="space-y-4">
         <div>
           <label class="block text-sm font-semibold mb-1">Email Admin</label>
-          <input type="email" id="login-email" required class="w-full px-4 py-2.5 border rounded-xl focus:ring-2 focus:ring-emerald-600 outline-none" placeholder="admin@mtsmalebo.sch.id" />
+          <input type="email" id="login-email" required class="w-full px-4 py-2.5 border rounded-xl focus:ring-2 focus:ring-emerald-600 outline-none" placeholder="mtsmualliminmalebo@gmail.com" />
         </div>
         <div>
           <label class="block text-sm font-semibold mb-1">Password</label>
@@ -163,12 +165,12 @@
       </button>
     </div>
 
-    <!-- Dashboard Pengelola (Muncul setelah login berhasil) -->
+    <!-- Dashboard Pengelola -->
     <div id="box-dashboard" class="hidden space-y-8">
       <div class="flex flex-wrap justify-between items-center bg-white p-6 rounded-2xl shadow-sm border border-slate-200 gap-4">
         <div>
           <h2 class="text-2xl font-bold text-emerald-950">Dashboard Pengelola Website</h2>
-          <p class="text-sm text-slate-500">Kelola profil madrasah, berita kegiatan, data guru, dan info PPDB secara langsung.</p>
+          <p class="text-sm text-slate-500">Kelola logo madrasah, profil, berita kegiatan, data guru, dan info SPMB secara langsung.</p>
         </div>
         <div class="flex gap-3">
           <button onclick="tampilkanHalaman('publik')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl text-sm">
@@ -180,16 +182,27 @@
         </div>
       </div>
 
-      <!-- 1. Form Edit Profil & PPDB -->
+      <!-- 1. Form Edit Logo, Profil & SPMB -->
       <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
-        <h3 class="text-xl font-bold text-emerald-900 mb-4">1. Edit Profil Madrasah, Visi Misi & Info PPDB</h3>
+        <h3 class="text-xl font-bold text-emerald-900 mb-4">1. Edit Logo, Profil Madrasah, Visi Misi & Info SPMB</h3>
         <form onsubmit="simpanProfil(event)" class="grid md:grid-cols-2 gap-4">
+          
+          <!-- Upload Logo Sekolah -->
+          <div class="md:col-span-2 bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 flex flex-wrap items-center gap-4">
+            <img id="preview-logo-admin" src="" alt="Preview Logo" class="w-16 h-16 rounded-xl object-contain bg-white border p-1 hidden">
+            <div class="flex-1 min-w-[220px]">
+              <label class="block text-sm font-bold text-emerald-950 mb-1">Logo Sekolah (Format PNG/JPG)</label>
+              <input type="file" id="edit-logo-file" accept="image/*" onchange="previewLogoLokal(event)" class="w-full px-3 py-1.5 bg-white border rounded-xl text-sm" />
+              <p class="text-xs text-slate-500 mt-1">Pilih file logo dari komputer/HP Anda, lalu klik tombol simpan di bawah.</p>
+            </div>
+          </div>
+
           <div>
             <label class="block text-sm font-semibold mb-1">Nama Madrasah</label>
             <input type="text" id="edit-nama" class="w-full px-3 py-2 border rounded-xl" />
           </div>
           <div>
-            <label class="block text-sm font-semibold mb-1">Nomor Telepon / WhatsApp PPDB</label>
+            <label class="block text-sm font-semibold mb-1">Nomor Telepon / WhatsApp SPMB</label>
             <input type="text" id="edit-telepon" class="w-full px-3 py-2 border rounded-xl" />
           </div>
           <div class="md:col-span-2">
@@ -209,12 +222,12 @@
             <textarea id="edit-misi" rows="3" class="w-full px-3 py-2 border rounded-xl"></textarea>
           </div>
           <div class="md:col-span-2">
-            <label class="block text-sm font-semibold mb-1">Informasi PPDB</label>
-            <textarea id="edit-ppdb" rows="3" class="w-full px-3 py-2 border rounded-xl"></textarea>
+            <label class="block text-sm font-semibold mb-1">Informasi SPMB (Jadwal, Syarat Pendaftaran, Alur)</label>
+            <textarea id="edit-spmb" rows="4" class="w-full px-3 py-2 border rounded-xl" placeholder="Tuliskan jadwal pendaftaran SPMB, persyaratan berkas, dan informasi gelombang pendaftaran di sini..."></textarea>
           </div>
           <div class="md:col-span-2">
-            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl">
-              Simpan Perubahan Profil
+            <button type="submit" id="btn-simpan-profil" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl">
+              Simpan Perubahan Profil & SPMB
             </button>
           </div>
         </form>
@@ -222,15 +235,16 @@
 
       <!-- 2. Form Tambah & Daftar Berita -->
       <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
-        <h3 class="text-xl font-bold text-emerald-900 mb-4">2. Tambah Berita / Kegiatan Baru</h3>
-        <form onsubmit="tambahBerita(event)" class="space-y-4 mb-8">
+        <h3 class="text-xl font-bold text-emerald-900 mb-4" id="judul-form-berita">2. Tambah Berita / Kegiatan Baru</h3>
+        <form onsubmit="simpanBerita(event)" class="space-y-4 mb-8">
+          <input type="hidden" id="berita-edit-id" value="">
           <div class="grid md:grid-cols-2 gap-4">
             <div>
               <label class="block text-sm font-semibold mb-1">Judul Berita</label>
               <input type="text" id="berita-judul" required class="w-full px-3 py-2 border rounded-xl" placeholder="Contoh: Kegiatan Pesantren Kilat Ramadhan" />
             </div>
             <div>
-              <label class="block text-sm font-semibold mb-1">Unggah Foto Kegiatan (Opsional)</label>
+              <label class="block text-sm font-semibold mb-1">Unggah / Ganti Foto Kegiatan</label>
               <input type="file" id="berita-foto" accept="image/*" class="w-full px-3 py-1.5 border rounded-xl text-sm" />
             </div>
           </div>
@@ -238,19 +252,25 @@
             <label class="block text-sm font-semibold mb-1">Isi Berita</label>
             <textarea id="berita-isi" rows="4" required class="w-full px-3 py-2 border rounded-xl" placeholder="Tulis isi berita lengkap di sini..."></textarea>
           </div>
-          <button type="submit" id="btn-simpan-berita" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-6 py-2.5 rounded-xl">
-            Publikasikan Berita
-          </button>
+          <div class="flex gap-3">
+            <button type="submit" id="btn-simpan-berita" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-6 py-2.5 rounded-xl">
+              Publikasikan Berita
+            </button>
+            <button type="button" id="btn-batal-berita" onclick="batalEditBerita()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-4 py-2.5 rounded-xl">
+              Batal Edit
+            </button>
+          </div>
         </form>
 
-        <h4 class="font-bold text-slate-700 mb-3">Daftar Berita Terpublikasi:</h4>
+        <h4 class="font-bold text-slate-700 mb-3">Daftar Berita Terpublikasi (Klik Edit untuk Ganti Foto/Isi):</h4>
         <div id="admin-list-berita" class="space-y-3"></div>
       </div>
 
       <!-- 3. Form Tambah & Daftar Guru -->
       <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
-        <h3 class="text-xl font-bold text-emerald-900 mb-4">3. Kelola Data Guru & Staf</h3>
-        <form onsubmit="tambahGuru(event)" class="grid md:grid-cols-3 gap-4 mb-6">
+        <h3 class="text-xl font-bold text-emerald-900 mb-4" id="judul-form-guru">3. Kelola Data Guru & Staf</h3>
+        <form onsubmit="simpanGuru(event)" class="grid md:grid-cols-3 gap-4 mb-6">
+          <input type="hidden" id="guru-edit-id" value="">
           <div>
             <label class="block text-sm font-semibold mb-1">Nama Lengkap & Gelar</label>
             <input type="text" id="guru-nama" required class="w-full px-3 py-2 border rounded-xl" placeholder="Contoh: Ahmad Fauzi, S.Pd.I" />
@@ -260,16 +280,20 @@
             <input type="text" id="guru-jabatan" required class="w-full px-3 py-2 border rounded-xl" placeholder="Contoh: Kepala Madrasah / Guru Fiqih" />
           </div>
           <div>
-            <label class="block text-sm font-semibold mb-1">Foto Guru (Opsional)</label>
+            <label class="block text-sm font-semibold mb-1">Unggah / Ganti Foto Guru</label>
             <input type="file" id="guru-foto" accept="image/*" class="w-full px-3 py-1.5 border rounded-xl text-sm" />
           </div>
-          <div class="md:col-span-3">
+          <div class="md:col-span-3 flex gap-3">
             <button type="submit" id="btn-simpan-guru" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl">
               Tambah Data Guru
+            </button>
+            <button type="button" id="btn-batal-guru" onclick="batalEditGuru()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-4 py-2.5 rounded-xl">
+              Batal Edit
             </button>
           </div>
         </form>
 
+        <h4 class="font-bold text-slate-700 mb-3">Daftar Guru (Klik Edit untuk Ganti Foto/Data):</h4>
         <div id="admin-list-guru" class="grid sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
       </div>
 
@@ -278,12 +302,39 @@
 
   <!-- ================= SCRIPT KONEKSI SUPABASE ================= -->
   <script>
-    // GANTI 2 BARIS DI BAWAH INI DENGAN KUNCI SUPABASE ANDA
-    const SUPABASE_URL = 'https://vrvmaihdhnoydlputdmc.supabase.co';
+    const SUPABASE_URL = 'https://vrvmaihdnoydlputdmc.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_IDJtTpUlhwIiJriNQnmaIg_bjCjIdoF';
 
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     document.getElementById('tahun-sekarang').innerText = new Date().getFullYear();
+
+    let cacheBerita = [];
+    let cacheGuru = [];
+
+    // Terapkan tampilan logo di navbar & preview admin
+    function pasangLogoKeLayar(urlLogo) {
+      if (!urlLogo) return;
+      const imgNav = document.getElementById('img-logo-nav');
+      const teksNav = document.getElementById('teks-logo-nav');
+      const prevAdmin = document.getElementById('preview-logo-admin');
+      imgNav.src = urlLogo;
+      imgNav.classList.remove('hidden');
+      teksNav.classList.add('hidden');
+      if (prevAdmin) {
+        prevAdmin.src = urlLogo;
+        prevAdmin.classList.remove('hidden');
+      }
+    }
+
+    function previewLogoLokal(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        pasangLogoKeLayar(e.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
 
     // Navigasi Halaman Publik vs Admin
     function tampilkanHalaman(halaman) {
@@ -301,17 +352,22 @@
 
     // Muat Data dari Database ke Halaman Publik & Form Admin
     async function muatSemuaData() {
+      // Cek logo tersimpan di browser jika ada
+      const logoLokal = localStorage.getItem('mts_malebo_logo');
+      if (logoLokal) pasangLogoKeLayar(logoLokal);
+
       // 1. Profil Madrasah
-      const { data: profil } = await db.from('profil_madrasah').select('*').eq('id', 1).single();
+      const { data: profil } = await db.from('profil_madrasah').select('*').eq('id', 1).maybeSingle();
       if (profil) {
-        document.getElementById('nav-nama').innerText = profil.nama_madrasah;
-        document.getElementById('footer-nama').innerText = profil.nama_madrasah;
-        document.getElementById('hero-sambutan').innerText = profil.sambutan_kepala;
-        document.getElementById('teks-visi').innerText = profil.visi;
-        document.getElementById('teks-misi').innerText = profil.misi;
-        document.getElementById('teks-ppdb').innerText = profil.info_ppdb;
-        document.getElementById('kontak-telepon').innerText = profil.telepon;
-        document.getElementById('kontak-alamat').innerText = profil.alamat;
+        if (profil.logo_url) pasangLogoKeLayar(profil.logo_url);
+        document.getElementById('nav-nama').innerText = profil.nama_madrasah || 'MTs Mu’allimin Malebo';
+        document.getElementById('footer-nama').innerText = profil.nama_madrasah || 'MTs Mu’allimin Malebo';
+        document.getElementById('hero-sambutan').innerText = profil.sambutan_kepala || 'Selamat datang di MTs Mu’allimin Malebo.';
+        document.getElementById('teks-visi').innerText = profil.visi || 'Belum diisi oleh admin.';
+        document.getElementById('teks-misi').innerText = profil.misi || 'Belum diisi oleh admin.';
+        document.getElementById('teks-spmb').innerText = profil.info_ppdb || 'Informasi SPMB akan segera diperbarui.';
+        document.getElementById('kontak-telepon').innerText = profil.telepon || '0812-3456-7890';
+        document.getElementById('kontak-alamat').innerText = profil.alamat || 'Desa Malebo, Kec. Kandangan, Kab. Temanggung';
 
         // Isi form admin
         document.getElementById('edit-nama').value = profil.nama_madrasah || '';
@@ -320,16 +376,17 @@
         document.getElementById('edit-sambutan').value = profil.sambutan_kepala || '';
         document.getElementById('edit-visi').value = profil.visi || '';
         document.getElementById('edit-misi').value = profil.misi || '';
-        document.getElementById('edit-ppdb').value = profil.info_ppdb || '';
+        document.getElementById('edit-spmb').value = profil.info_ppdb || '';
       }
 
       // 2. Berita
       const { data: beritaList } = await db.from('berita').select('*').order('created_at', { ascending: false });
+      cacheBerita = beritaList || [];
       const wadahBerita = document.getElementById('daftar-berita');
       const adminBerita = document.getElementById('admin-list-berita');
       
-      if (beritaList && beritaList.length > 0) {
-        wadahBerita.innerHTML = beritaList.map(b => `
+      if (cacheBerita.length > 0) {
+        wadahBerita.innerHTML = cacheBerita.map(b => `
           <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 flex flex-col">
             <img src="${b.gambar_url || 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80'}" class="h-48 w-full object-cover" alt="${b.judul}">
             <div class="p-6 flex-1 flex flex-col">
@@ -340,13 +397,19 @@
           </article>
         `).join('');
 
-        adminBerita.innerHTML = beritaList.map(b => `
-          <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border">
-            <div>
-              <p class="font-bold text-sm">${b.judul}</p>
-              <p class="text-xs text-slate-500">${new Date(b.created_at).toLocaleDateString('id-ID')}</p>
+        adminBerita.innerHTML = cacheBerita.map(b => `
+          <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border gap-3">
+            <div class="flex items-center gap-3">
+              <img src="${b.gambar_url || 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=200&q=60'}" class="w-14 h-14 rounded-lg object-cover bg-slate-200 shrink-0">
+              <div>
+                <p class="font-bold text-sm">${b.judul}</p>
+                <p class="text-xs text-slate-500">${new Date(b.created_at).toLocaleDateString('id-ID')}</p>
+              </div>
             </div>
-            <button onclick="hapusBerita(${b.id})" class="text-xs bg-red-100 text-red-700 hover:bg-red-200 px-3 py-1.5 rounded-lg font-semibold">Hapus</button>
+            <div class="flex gap-2 shrink-0">
+              <button onclick="mulaiEditBerita(${b.id})" class="text-xs bg-amber-100 text-amber-800 hover:bg-amber-200 px-3 py-1.5 rounded-lg font-semibold">Edit / Foto</button>
+              <button onclick="hapusBerita(${b.id})" class="text-xs bg-red-100 text-red-700 hover:bg-red-200 px-3 py-1.5 rounded-lg font-semibold">Hapus</button>
+            </div>
           </div>
         `).join('');
       } else {
@@ -356,11 +419,12 @@
 
       // 3. Guru
       const { data: guruList } = await db.from('guru').select('*').order('id', { ascending: true });
+      cacheGuru = guruList || [];
       const wadahGuru = document.getElementById('daftar-guru');
       const adminGuru = document.getElementById('admin-list-guru');
 
-      if (guruList && guruList.length > 0) {
-        wadahGuru.innerHTML = guruList.map(g => `
+      if (cacheGuru.length > 0) {
+        wadahGuru.innerHTML = cacheGuru.map(g => `
           <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-center">
             <img src="${g.foto_url || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(g.nama) + '&background=065f46&color=fff'}" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-2 border-emerald-100">
             <h4 class="font-bold text-slate-900">${g.nama}</h4>
@@ -368,13 +432,19 @@
           </div>
         `).join('');
 
-        adminGuru.innerHTML = guruList.map(g => `
-          <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border">
-            <div>
-              <p class="font-bold text-sm">${g.nama}</p>
-              <p class="text-xs text-slate-500">${g.jabatan}</p>
+        adminGuru.innerHTML = cacheGuru.map(g => `
+          <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border gap-2">
+            <div class="flex items-center gap-2.5 overflow-hidden">
+              <img src="${g.foto_url || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(g.nama) + '&background=065f46&color=fff'}" class="w-11 h-11 rounded-full object-cover shrink-0">
+              <div class="truncate">
+                <p class="font-bold text-sm truncate">${g.nama}</p>
+                <p class="text-xs text-slate-500 truncate">${g.jabatan}</p>
+              </div>
             </div>
-            <button onclick="hapusGuru(${g.id})" class="text-xs bg-red-100 text-red-700 px-2.5 py-1 rounded-lg font-semibold">Hapus</button>
+            <div class="flex gap-1.5 shrink-0">
+              <button onclick="mulaiEditGuru(${g.id})" class="text-xs bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg font-semibold">Edit</button>
+              <button onclick="hapusGuru(${g.id})" class="text-xs bg-red-100 text-red-700 px-2.5 py-1 rounded-lg font-semibold">Hapus</button>
+            </div>
           </div>
         `).join('');
       } else {
@@ -383,14 +453,14 @@
       }
     }
 
-    // Fungsi Upload Foto ke Storage Supabase
+    // Fungsi Upload Foto ke Storage Supabase (dengan fallback otomatis)
     async function uploadFoto(fileInput) {
       if (!fileInput.files || fileInput.files.length === 0) return null;
       const file = fileInput.files[0];
       const namaFile = Date.now() + '-' + file.name.replace(/\s+/g, '-');
-      const { data, error } = await db.storage.from('galeri').upload(namaFile, file);
+      const { error } = await db.storage.from('galeri').upload(namaFile, file);
       if (error) {
-        alert('Gagal mengunggah foto: ' + error.message);
+        alert('Catatan upload ke Storage Supabase: ' + error.message + '\nPastikan bucket bernama "galeri" sudah dibuat & diset Public di Supabase Storage.');
         return null;
       }
       const { data: publicUrl } = db.storage.from('galeri').getPublicUrl(namaFile);
@@ -427,47 +497,111 @@
       cekSesiAdmin();
     }
 
-    // Simpan Perubahan Profil
+    // Simpan Perubahan Profil, Logo & Info SPMB
     async function simpanProfil(e) {
       e.preventDefault();
+      const btn = document.getElementById('btn-simpan-profil');
+      btn.innerText = 'Menyimpan...';
+      btn.disabled = true;
+
+      const logoFile = document.getElementById('edit-logo-file');
+      let logoUrlBaru = null;
+      if (logoFile.files && logoFile.files.length > 0) {
+        // Simpan juga salinan lokal agar langsung tampil di browser
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          localStorage.setItem('mts_malebo_logo', ev.target.result);
+          pasangLogoKeLayar(ev.target.result);
+        };
+        reader.readAsDataURL(logoFile.files[0]);
+        logoUrlBaru = await uploadFoto(logoFile);
+      }
+
       const updates = {
+        id: 1,
         nama_madrasah: document.getElementById('edit-nama').value,
         telepon: document.getElementById('edit-telepon').value,
         alamat: document.getElementById('edit-alamat').value,
         sambutan_kepala: document.getElementById('edit-sambutan').value,
         visi: document.getElementById('edit-visi').value,
         misi: document.getElementById('edit-misi').value,
-        info_ppdb: document.getElementById('edit-ppdb').value,
+        info_ppdb: document.getElementById('edit-spmb').value,
       };
-      const { error } = await db.from('profil_madrasah').update(updates).eq('id', 1);
-      if (error) alert('Gagal menyimpan: ' + error.message);
-      else {
-        alert('Profil madrasah berhasil diperbarui!');
+      if (logoUrlBaru) updates.logo_url = logoUrlBaru;
+
+      let { error } = await db.from('profil_madrasah').upsert(updates, { onConflict: 'id' });
+      // Jika kolom logo_url belum ada di tabel Supabase, simpan tanpa logo_url agar teks SPMB tetap tersimpan
+      if (error && error.message.includes('logo_url')) {
+        delete updates.logo_url;
+        const retry = await db.from('profil_madrasah').upsert(updates, { onConflict: 'id' });
+        error = retry.error;
+      }
+
+      btn.innerText = 'Simpan Perubahan Profil & SPMB';
+      btn.disabled = false;
+
+      if (error) {
+        alert('Gagal menyimpan ke database: ' + error.message);
+      } else {
+        alert('Profil madrasah & Info SPMB berhasil diperbarui!');
         muatSemuaData();
       }
     }
 
-    // Tambah & Hapus Berita
-    async function tambahBerita(e) {
+    // Tambah & Edit Berita
+    function mulaiEditBerita(id) {
+      const b = cacheBerita.find(item => item.id === id);
+      if (!b) return;
+      document.getElementById('berita-edit-id').value = b.id;
+      document.getElementById('berita-judul').value = b.judul;
+      document.getElementById('berita-isi').value = b.isi;
+      document.getElementById('judul-form-berita').innerText = '2. Edit Berita & Ganti Foto';
+      document.getElementById('btn-simpan-berita').innerText = 'Simpan Perubahan Berita';
+      document.getElementById('btn-batal-berita').classList.remove('hidden');
+      document.getElementById('judul-form-berita').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function batalEditBerita() {
+      document.getElementById('berita-edit-id').value = '';
+      document.getElementById('berita-judul').value = '';
+      document.getElementById('berita-isi').value = '';
+      document.getElementById('berita-foto').value = '';
+      document.getElementById('judul-form-berita').innerText = '2. Tambah Berita / Kegiatan Baru';
+      document.getElementById('btn-simpan-berita').innerText = 'Publikasikan Berita';
+      document.getElementById('btn-batal-berita').classList.add('hidden');
+    }
+
+    async function simpanBerita(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-simpan-berita');
+      const editId = document.getElementById('berita-edit-id').value;
       btn.innerText = 'Menyimpan...';
       btn.disabled = true;
 
       const gambar_url = await uploadFoto(document.getElementById('berita-foto'));
-      const { error } = await db.from('berita').insert([{
+      const payload = {
         judul: document.getElementById('berita-judul').value,
         isi: document.getElementById('berita-isi').value,
-        gambar_url
-      }]);
+      };
+      if (gambar_url) payload.gambar_url = gambar_url;
 
-      btn.innerText = 'Publikasikan Berita';
+      let error;
+      if (editId) {
+        const res = await db.from('berita').update(payload).eq('id', editId);
+        error = res.error;
+      } else {
+        const res = await db.from('berita').insert([payload]);
+        error = res.error;
+      }
+
       btn.disabled = false;
 
-      if (error) alert('Gagal menambah berita: ' + error.message);
-      else {
-        alert('Berita berhasil dipublikasikan!');
-        e.target.reset();
+      if (error) {
+        btn.innerText = editId ? 'Simpan Perubahan Berita' : 'Publikasikan Berita';
+        alert('Gagal menyimpan berita: ' + error.message);
+      } else {
+        alert(editId ? 'Berita berhasil diperbarui!' : 'Berita berhasil dipublikasikan!');
+        batalEditBerita();
         muatSemuaData();
       }
     }
@@ -478,27 +612,60 @@
       muatSemuaData();
     }
 
-    // Tambah & Hapus Guru
-    async function tambahGuru(e) {
+    // Tambah & Edit Guru
+    function mulaiEditGuru(id) {
+      const g = cacheGuru.find(item => item.id === id);
+      if (!g) return;
+      document.getElementById('guru-edit-id').value = g.id;
+      document.getElementById('guru-nama').value = g.nama;
+      document.getElementById('guru-jabatan').value = g.jabatan;
+      document.getElementById('judul-form-guru').innerText = '3. Edit Data & Foto Guru';
+      document.getElementById('btn-simpan-guru').innerText = 'Simpan Perubahan Guru';
+      document.getElementById('btn-batal-guru').classList.remove('hidden');
+      document.getElementById('judul-form-guru').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function batalEditGuru() {
+      document.getElementById('guru-edit-id').value = '';
+      document.getElementById('guru-nama').value = '';
+      document.getElementById('guru-jabatan').value = '';
+      document.getElementById('guru-foto').value = '';
+      document.getElementById('judul-form-guru').innerText = '3. Kelola Data Guru & Staf';
+      document.getElementById('btn-simpan-guru').innerText = 'Tambah Data Guru';
+      document.getElementById('btn-batal-guru').classList.add('hidden');
+    }
+
+    async function simpanGuru(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-simpan-guru');
+      const editId = document.getElementById('guru-edit-id').value;
       btn.innerText = 'Menyimpan...';
       btn.disabled = true;
 
       const foto_url = await uploadFoto(document.getElementById('guru-foto'));
-      const { error } = await db.from('guru').insert([{
+      const payload = {
         nama: document.getElementById('guru-nama').value,
         jabatan: document.getElementById('guru-jabatan').value,
-        foto_url
-      }]);
+      };
+      if (foto_url) payload.foto_url = foto_url;
 
-      btn.innerText = 'Tambah Data Guru';
+      let error;
+      if (editId) {
+        const res = await db.from('guru').update(payload).eq('id', editId);
+        error = res.error;
+      } else {
+        const res = await db.from('guru').insert([payload]);
+        error = res.error;
+      }
+
       btn.disabled = false;
 
-      if (error) alert('Gagal menambah guru: ' + error.message);
-      else {
-        alert('Data guru berhasil ditambahkan!');
-        e.target.reset();
+      if (error) {
+        btn.innerText = editId ? 'Simpan Perubahan Guru' : 'Tambah Data Guru';
+        alert('Gagal menyimpan data guru: ' + error.message);
+      } else {
+        alert(editId ? 'Data guru berhasil diperbarui!' : 'Data guru berhasil ditambahkan!');
+        batalEditGuru();
         muatSemuaData();
       }
     }
