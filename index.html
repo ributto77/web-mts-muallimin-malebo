@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTs Mu’allimin Malebo - Kandangan, Temanggung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="bg-emerald-900 text-white sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="tampilkanHalaman('publik')">
+          <div class="w-10 h-10 bg-amber-400 text-emerald-950 rounded-xl flex items-center justify-center font-extrabold text-xl shadow">
+            M
+          </div>
+          <div>
+            <span class="font-bold text-lg block leading-tight" id="nav-nama">MTs Mu’allimin Malebo</span>
+            <span class="text-xs text-emerald-200 block">Kandangan, Temanggung</span>
+          </div>
+        </div>
+        <div class="hidden md:flex space-x-6 text-sm font-medium items-center">
+          <a href="#beranda" onclick="tampilkanHalaman('publik')" class="hover:text-amber-300 transition">Beranda</a>
+          <a href="#profil" onclick="tampilkanHalaman('publik')" class="hover:text-amber-300 transition">Profil & Visi Misi</a>
+          <a href="#berita" onclick="tampilkanHalaman('publik')" class="hover:text-amber-300 transition">Berita</a>
+          <a href="#guru" onclick="tampilkanHalaman('publik')" class="hover:text-amber-300 transition">Direktori Guru</a>
+          <a href="#ppdb" onclick="tampilkanHalaman('publik')" class="hover:text-amber-300 transition">Info PPDB</a>
+          <button onclick="tampilkanHalaman('admin')" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-4 py-2 rounded-lg transition shadow">
+            Panel Admin
+          </button>
+        </div>
+        <div class="md:hidden">
+          <button onclick="tampilkanHalaman('admin')" class="bg-amber-400 text-emerald-950 text-xs font-bold px-3 py-1.5 rounded-lg">
+            Admin
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HALAMAN PUBLIK ================= -->
+  <main id="halaman-publik">
+    <!-- Hero Section -->
+    <section id="beranda" class="relative bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="inline-block bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-4">
+            MADRASAH TSANAWIYAH UNGGULAN • KANDANGAN, TEMANGGUNG
+          </span>
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-6">
+            Mencetak Generasi Qur'ani, Berakhlak Mulia & Berprestasi
+          </h1>
+          <p class="text-lg text-emerald-100 mb-8 leading-relaxed" id="hero-sambutan">
+            Memuat sambutan kepala madrasah...
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#ppdb" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
+              Informasi PPDB
+            </a>
+            <a href="#profil" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-xl transition">
+              Profil Madrasah
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profil, Visi & Misi -->
+    <section id="profil" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl font-bold text-emerald-950">Profil & Visi Misi</h2>
+        <p class="text-slate-500 mt-2">Landasan pendidikan dan karakter di MTs Mu’allimin Malebo</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+          <div class="w-12 h-12 bg-emerald-100 text-emerald-800 rounded-xl flex items-center justify-center font-bold text-xl mb-4">🎯</div>
+          <h3 class="text-xl font-bold text-emerald-900 mb-3">Visi Madrasah</h3>
+          <p class="text-slate-600 leading-relaxed" id="teks-visi">Memuat visi...</p>
+        </div>
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+          <div class="w-12 h-12 bg-amber-100 text-amber-800 rounded-xl flex items-center justify-center font-bold text-xl mb-4">📜</div>
+          <h3 class="text-xl font-bold text-emerald-900 mb-3">Misi Madrasah</h3>
+          <p class="text-slate-600 leading-relaxed whitespace-pre-line" id="teks-misi">Memuat misi...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Berita & Kegiatan -->
+    <section id="berita" class="py-16 bg-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-end mb-10">
+          <div>
+            <h2 class="text-3xl font-bold text-emerald-950">Berita & Kegiatan Terbaru</h2>
+            <p class="text-slate-500 mt-1">Dokumentasi kegiatan belajar, prestasi, dan agenda madrasah</p>
+          </div>
+        </div>
+        <div id="daftar-berita" class="grid md:grid-cols-3 gap-6">
+          <p class="text-slate-500 col-span-3">Memuat berita...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direktori Guru -->
+    <section id="guru" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl font-bold text-emerald-950">Direktori Guru & Tenaga Kependidikan</h2>
+        <p class="text-slate-500 mt-2">Pendidik berdedikasi yang membimbing siswa-siswi MTs Mu’allimin Malebo</p>
+      </div>
+      <div id="daftar-guru" class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <p class="text-slate-500 col-span-4 text-center">Memuat data guru...</p>
+      </div>
+    </section>
+
+    <!-- Info PPDB -->
+    <section id="ppdb" class="py-16 bg-emerald-900 text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="bg-amber-400 text-emerald-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase">Penerimaan Peserta Didik Baru</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-4 mb-4">Mari Bergabung Bersama Keluarga Besar MTs Mu’allimin Malebo</h2>
+        <p class="text-emerald-100 text-lg max-w-3xl mx-auto mb-8 whitespace-pre-line" id="teks-ppdb">Memuat informasi PPDB...</p>
+        <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-6 inline-block text-left">
+          <p class="text-sm text-emerald-200">Kontak Sekretariat PPDB:</p>
+          <p class="text-xl font-bold text-amber-300 mt-1" id="kontak-telepon">0812-3456-7890</p>
+          <p class="text-sm text-emerald-100 mt-1" id="kontak-alamat">Desa Malebo, Kec. Kandangan, Kab. Temanggung</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-950 text-emerald-300 py-8 text-center text-sm">
+      <p>&copy; <span id="tahun-sekarang"></span> <span id="footer-nama">MTs Mu’allimin Malebo</span> - Kec. Kandangan, Kab. Temanggung. Hak Cipta Dilindungi.</p>
+    </footer>
+  </main>
+
+  <!-- ================= HALAMAN ADMIN ================= -->
+  <section id="halaman-admin" class="hidden min-h-screen py-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Form Login Admin -->
+    <div id="box-login" class="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-md border border-slate-200 mt-10">
+      <h2 class="text-2xl font-bold text-emerald-950 mb-2">Login Panel Admin</h2>
+      <p class="text-sm text-slate-500 mb-6">Masukkan email dan password pengelola MTs Mu’allimin Malebo.</p>
+      <form onsubmit="prosesLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1">Email Admin</label>
+          <input type="email" id="login-email" required class="w-full px-4 py-2.5 border rounded-xl focus:ring-2 focus:ring-emerald-600 outline-none" placeholder="admin@mtsmalebo.sch.id" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">Password</label>
+          <input type="password" id="login-password" required class="w-full px-4 py-2.5 border rounded-xl focus:ring-2 focus:ring-emerald-600 outline-none" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+          Masuk ke Dashboard
+        </button>
+      </form>
+      <button onclick="tampilkanHalaman('publik')" class="w-full mt-4 text-sm text-slate-500 hover:text-emerald-800">
+        &larr; Kembali ke Website Utama
+      </button>
+    </div>
+
+    <!-- Dashboard Pengelola (Muncul setelah login berhasil) -->
+    <div id="box-dashboard" class="hidden space-y-8">
+      <div class="flex flex-wrap justify-between items-center bg-white p-6 rounded-2xl shadow-sm border border-slate-200 gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-emerald-950">Dashboard Pengelola Website</h2>
+          <p class="text-sm text-slate-500">Kelola profil madrasah, berita kegiatan, data guru, dan info PPDB secara langsung.</p>
+        </div>
+        <div class="flex gap-3">
+          <button onclick="tampilkanHalaman('publik')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl text-sm">
+            Lihat Web Publik
+          </button>
+          <button onclick="prosesLogout()" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl text-sm">
+            Keluar (Logout)
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. Form Edit Profil & PPDB -->
+      <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+        <h3 class="text-xl font-bold text-emerald-900 mb-4">1. Edit Profil Madrasah, Visi Misi & Info PPDB</h3>
+        <form onsubmit="simpanProfil(event)" class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold mb-1">Nama Madrasah</label>
+            <input type="text" id="edit-nama" class="w-full px-3 py-2 border rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Nomor Telepon / WhatsApp PPDB</label>
+            <input type="text" id="edit-telepon" class="w-full px-3 py-2 border rounded-xl" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold mb-1">Alamat Lengkap</label>
+            <input type="text" id="edit-alamat" class="w-full px-3 py-2 border rounded-xl" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold mb-1">Sambutan Kepala Madrasah (Beranda)</label>
+            <textarea id="edit-sambutan" rows="3" class="w-full px-3 py-2 border rounded-xl"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Visi Madrasah</label>
+            <textarea id="edit-visi" rows="3" class="w-full px-3 py-2 border rounded-xl"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Misi Madrasah</label>
+            <textarea id="edit-misi" rows="3" class="w-full px-3 py-2 border rounded-xl"></textarea>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold mb-1">Informasi PPDB</label>
+            <textarea id="edit-ppdb" rows="3" class="w-full px-3 py-2 border rounded-xl"></textarea>
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl">
+              Simpan Perubahan Profil
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 2. Form Tambah & Daftar Berita -->
+      <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+        <h3 class="text-xl font-bold text-emerald-900 mb-4">2. Tambah Berita / Kegiatan Baru</h3>
+        <form onsubmit="tambahBerita(event)" class="space-y-4 mb-8">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Judul Berita</label>
+              <input type="text" id="berita-judul" required class="w-full px-3 py-2 border rounded-xl" placeholder="Contoh: Kegiatan Pesantren Kilat Ramadhan" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Unggah Foto Kegiatan (Opsional)</label>
+              <input type="file" id="berita-foto" accept="image/*" class="w-full px-3 py-1.5 border rounded-xl text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Isi Berita</label>
+            <textarea id="berita-isi" rows="4" required class="w-full px-3 py-2 border rounded-xl" placeholder="Tulis isi berita lengkap di sini..."></textarea>
+          </div>
+          <button type="submit" id="btn-simpan-berita" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-6 py-2.5 rounded-xl">
+            Publikasikan Berita
+          </button>
+        </form>
+
+        <h4 class="font-bold text-slate-700 mb-3">Daftar Berita Terpublikasi:</h4>
+        <div id="admin-list-berita" class="space-y-3"></div>
+      </div>
+
+      <!-- 3. Form Tambah & Daftar Guru -->
+      <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+        <h3 class="text-xl font-bold text-emerald-900 mb-4">3. Kelola Data Guru & Staf</h3>
+        <form onsubmit="tambahGuru(event)" class="grid md:grid-cols-3 gap-4 mb-6">
+          <div>
+            <label class="block text-sm font-semibold mb-1">Nama Lengkap & Gelar</label>
+            <input type="text" id="guru-nama" required class="w-full px-3 py-2 border rounded-xl" placeholder="Contoh: Ahmad Fauzi, S.Pd.I" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Jabatan / Mapel</label>
+            <input type="text" id="guru-jabatan" required class="w-full px-3 py-2 border rounded-xl" placeholder="Contoh: Kepala Madrasah / Guru Fiqih" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Foto Guru (Opsional)</label>
+            <input type="file" id="guru-foto" accept="image/*" class="w-full px-3 py-1.5 border rounded-xl text-sm" />
+          </div>
+          <div class="md:col-span-3">
+            <button type="submit" id="btn-simpan-guru" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl">
+              Tambah Data Guru
+            </button>
+          </div>
+        </form>
+
+        <div id="admin-list-guru" class="grid sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SCRIPT KONEKSI SUPABASE ================= -->
+  <script>
+    // GANTI 2 BARIS DI BAWAH INI DENGAN KUNCI SUPABASE ANDA
+    const SUPABASE_URL = 'https://vrvmalhdnoydlpuatdmc.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_IDJtTpUlhwIiJriNQnmaIg_bjCjIdoF';
+
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    document.getElementById('tahun-sekarang').innerText = new Date().getFullYear();
+
+    // Navigasi Halaman Publik vs Admin
+    function tampilkanHalaman(halaman) {
+      if (halaman === 'admin') {
+        document.getElementById('halaman-publik').classList.add('hidden');
+        document.getElementById('halaman-admin').classList.remove('hidden');
+        cekSesiAdmin();
+      } else {
+        document.getElementById('halaman-admin').classList.add('hidden');
+        document.getElementById('halaman-publik').classList.remove('hidden');
+        muatSemuaData();
+      }
+      window.scrollTo(0, 0);
+    }
+
+    // Muat Data dari Database ke Halaman Publik & Form Admin
+    async function muatSemuaData() {
+      // 1. Profil Madrasah
+      const { data: profil } = await db.from('profil_madrasah').select('*').eq('id', 1).single();
+      if (profil) {
+        document.getElementById('nav-nama').innerText = profil.nama_madrasah;
+        document.getElementById('footer-nama').innerText = profil.nama_madrasah;
+        document.getElementById('hero-sambutan').innerText = profil.sambutan_kepala;
+        document.getElementById('teks-visi').innerText = profil.visi;
+        document.getElementById('teks-misi').innerText = profil.misi;
+        document.getElementById('teks-ppdb').innerText = profil.info_ppdb;
+        document.getElementById('kontak-telepon').innerText = profil.telepon;
+        document.getElementById('kontak-alamat').innerText = profil.alamat;
+
+        // Isi form admin
+        document.getElementById('edit-nama').value = profil.nama_madrasah || '';
+        document.getElementById('edit-telepon').value = profil.telepon || '';
+        document.getElementById('edit-alamat').value = profil.alamat || '';
+        document.getElementById('edit-sambutan').value = profil.sambutan_kepala || '';
+        document.getElementById('edit-visi').value = profil.visi || '';
+        document.getElementById('edit-misi').value = profil.misi || '';
+        document.getElementById('edit-ppdb').value = profil.info_ppdb || '';
+      }
+
+      // 2. Berita
+      const { data: beritaList } = await db.from('berita').select('*').order('created_at', { ascending: false });
+      const wadahBerita = document.getElementById('daftar-berita');
+      const adminBerita = document.getElementById('admin-list-berita');
+      
+      if (beritaList && beritaList.length > 0) {
+        wadahBerita.innerHTML = beritaList.map(b => `
+          <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 flex flex-col">
+            <img src="${b.gambar_url || 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80'}" class="h-48 w-full object-cover" alt="${b.judul}">
+            <div class="p-6 flex-1 flex flex-col">
+              <span class="text-xs font-bold text-emerald-700 mb-2">${new Date(b.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">${b.judul}</h3>
+              <p class="text-slate-600 text-sm line-clamp-3">${b.isi}</p>
+            </div>
+          </article>
+        `).join('');
+
+        adminBerita.innerHTML = beritaList.map(b => `
+          <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border">
+            <div>
+              <p class="font-bold text-sm">${b.judul}</p>
+              <p class="text-xs text-slate-500">${new Date(b.created_at).toLocaleDateString('id-ID')}</p>
+            </div>
+            <button onclick="hapusBerita(${b.id})" class="text-xs bg-red-100 text-red-700 hover:bg-red-200 px-3 py-1.5 rounded-lg font-semibold">Hapus</button>
+          </div>
+        `).join('');
+      } else {
+        wadahBerita.innerHTML = '<p class="text-slate-500 col-span-3">Belum ada berita yang dipublikasikan.</p>';
+        adminBerita.innerHTML = '<p class="text-sm text-slate-500">Belum ada berita.</p>';
+      }
+
+      // 3. Guru
+      const { data: guruList } = await db.from('guru').select('*').order('id', { ascending: true });
+      const wadahGuru = document.getElementById('daftar-guru');
+      const adminGuru = document.getElementById('admin-list-guru');
+
+      if (guruList && guruList.length > 0) {
+        wadahGuru.innerHTML = guruList.map(g => `
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-center">
+            <img src="${g.foto_url || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(g.nama) + '&background=065f46&color=fff'}" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-2 border-emerald-100">
+            <h4 class="font-bold text-slate-900">${g.nama}</h4>
+            <p class="text-xs text-emerald-700 font-medium mt-1">${g.jabatan}</p>
+          </div>
+        `).join('');
+
+        adminGuru.innerHTML = guruList.map(g => `
+          <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border">
+            <div>
+              <p class="font-bold text-sm">${g.nama}</p>
+              <p class="text-xs text-slate-500">${g.jabatan}</p>
+            </div>
+            <button onclick="hapusGuru(${g.id})" class="text-xs bg-red-100 text-red-700 px-2.5 py-1 rounded-lg font-semibold">Hapus</button>
+          </div>
+        `).join('');
+      } else {
+        wadahGuru.innerHTML = '<p class="text-slate-500 col-span-4 text-center">Data guru belum ditambahkan oleh admin.</p>';
+        adminGuru.innerHTML = '<p class="text-sm text-slate-500">Belum ada data guru.</p>';
+      }
+    }
+
+    // Fungsi Upload Foto ke Storage Supabase
+    async function uploadFoto(fileInput) {
+      if (!fileInput.files || fileInput.files.length === 0) return null;
+      const file = fileInput.files[0];
+      const namaFile = Date.now() + '-' + file.name.replace(/\s+/g, '-');
+      const { data, error } = await db.storage.from('galeri').upload(namaFile, file);
+      if (error) {
+        alert('Gagal mengunggah foto: ' + error.message);
+        return null;
+      }
+      const { data: publicUrl } = db.storage.from('galeri').getPublicUrl(namaFile);
+      return publicUrl.publicUrl;
+    }
+
+    // Autentikasi Admin
+    async function cekSesiAdmin() {
+      const { data: { session } } = await db.auth.getSession();
+      if (session) {
+        document.getElementById('box-login').classList.add('hidden');
+        document.getElementById('box-dashboard').classList.remove('hidden');
+        muatSemuaData();
+      } else {
+        document.getElementById('box-login').classList.remove('hidden');
+        document.getElementById('box-dashboard').classList.add('hidden');
+      }
+    }
+
+    async function prosesLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) {
+        alert('Login gagal: ' + error.message);
+      } else {
+        cekSesiAdmin();
+      }
+    }
+
+    async function prosesLogout() {
+      await db.auth.signOut();
+      cekSesiAdmin();
+    }
+
+    // Simpan Perubahan Profil
+    async function simpanProfil(e) {
+      e.preventDefault();
+      const updates = {
+        nama_madrasah: document.getElementById('edit-nama').value,
+        telepon: document.getElementById('edit-telepon').value,
+        alamat: document.getElementById('edit-alamat').value,
+        sambutan_kepala: document.getElementById('edit-sambutan').value,
+        visi: document.getElementById('edit-visi').value,
+        misi: document.getElementById('edit-misi').value,
+        info_ppdb: document.getElementById('edit-ppdb').value,
+      };
+      const { error } = await db.from('profil_madrasah').update(updates).eq('id', 1);
+      if (error) alert('Gagal menyimpan: ' + error.message);
+      else {
+        alert('Profil madrasah berhasil diperbarui!');
+        muatSemuaData();
+      }
+    }
+
+    // Tambah & Hapus Berita
+    async function tambahBerita(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-simpan-berita');
+      btn.innerText = 'Menyimpan...';
+      btn.disabled = true;
+
+      const gambar_url = await uploadFoto(document.getElementById('berita-foto'));
+      const { error } = await db.from('berita').insert([{
+        judul: document.getElementById('berita-judul').value,
+        isi: document.getElementById('berita-isi').value,
+        gambar_url
+      }]);
+
+      btn.innerText = 'Publikasikan Berita';
+      btn.disabled = false;
+
+      if (error) alert('Gagal menambah berita: ' + error.message);
+      else {
+        alert('Berita berhasil dipublikasikan!');
+        e.target.reset();
+        muatSemuaData();
+      }
+    }
+
+    async function hapusBerita(id) {
+      if (!confirm('Yakin ingin menghapus berita ini?')) return;
+      await db.from('berita').delete().eq('id', id);
+      muatSemuaData();
+    }
+
+    // Tambah & Hapus Guru
+    async function tambahGuru(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-simpan-guru');
+      btn.innerText = 'Menyimpan...';
+      btn.disabled = true;
+
+      const foto_url = await uploadFoto(document.getElementById('guru-foto'));
+      const { error } = await db.from('guru').insert([{
+        nama: document.getElementById('guru-nama').value,
+        jabatan: document.getElementById('guru-jabatan').value,
+        foto_url
+      }]);
+
+      btn.innerText = 'Tambah Data Guru';
+      btn.disabled = false;
+
+      if (error) alert('Gagal menambah guru: ' + error.message);
+      else {
+        alert('Data guru berhasil ditambahkan!');
+        e.target.reset();
+        muatSemuaData();
+      }
+    }
+
+    async function hapusGuru(id) {
+      if (!confirm('Yakin ingin menghapus data guru ini?')) return;
+      await db.from('guru').delete().eq('id', id);
+      muatSemuaData();
+    }
+
+    // Jalankan saat web pertama kali dibuka
+    muatSemuaData();
+  </script>
+</body>
+</html>
